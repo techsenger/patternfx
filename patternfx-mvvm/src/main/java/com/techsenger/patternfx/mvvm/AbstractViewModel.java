@@ -32,12 +32,15 @@ public abstract class AbstractViewModel implements ViewModel {
 
     private static final Logger logger = LoggerFactory.getLogger(AbstractViewModel.class);
 
+    private final ComponentParams params;
+
     private final ComponentDescriptor descriptor;
 
     private final ObservableSource<Void> deinitialize = new SimpleObservableSource<>();
 
     public AbstractViewModel(ComponentParams params) {
         params.validate();
+        this.params = params;
         this.descriptor = createDescriptor();
     }
 
@@ -49,6 +52,14 @@ public abstract class AbstractViewModel implements ViewModel {
     @Override
     public void deinitialize() {
         deinitialize.next(null);
+    }
+
+    /**
+     * Returns the params this component was constructed with. A subclass that takes its own params type overrides
+     * this method to narrow the return type. The params must not be modified or passed on.
+     */
+    protected ComponentParams getParams() {
+        return params;
     }
 
     /**

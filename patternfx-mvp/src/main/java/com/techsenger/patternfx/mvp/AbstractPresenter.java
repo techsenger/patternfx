@@ -32,11 +32,14 @@ public abstract class AbstractPresenter<V extends View> implements Presenter<V> 
 
     private final V view;
 
+    private final ComponentParams params;
+
     private final ComponentDescriptor descriptor;
 
     public AbstractPresenter(V view, ComponentParams params) {
         params.validate();
         this.view = view;
+        this.params = params;
         this.descriptor = createDescriptor();
         if (this.view instanceof AbstractView<?>) {
             ((AbstractView<?>) this.view).setPresenter(this);
@@ -96,6 +99,14 @@ public abstract class AbstractPresenter<V extends View> implements Presenter<V> 
     @Override
     public ComponentDescriptor getDescriptor() {
         return descriptor;
+    }
+
+    /**
+     * Returns the params this component was constructed with. A subclass that takes its own params type overrides
+     * this method to narrow the return type. The params must not be modified or passed on.
+     */
+    protected ComponentParams getParams() {
+        return params;
     }
 
     /**
