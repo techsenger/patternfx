@@ -16,8 +16,8 @@
 
 package com.techsenger.patternfx.demo.mvvm;
 
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.demo.model.PersonService;
+import com.techsenger.patternfx.mvvm.ComponentParams;
 
 /**
  *

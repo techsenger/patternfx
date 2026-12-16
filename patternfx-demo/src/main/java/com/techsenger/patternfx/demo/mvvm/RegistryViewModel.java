@@ -16,10 +16,10 @@
 
 package com.techsenger.patternfx.demo.mvvm;
 
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.demo.model.Person;
 import com.techsenger.patternfx.demo.model.PersonService;
 import com.techsenger.patternfx.mvvm.AbstractParentViewModel;
+import com.techsenger.patternfx.mvvm.ComponentParams;
 import java.util.Iterator;
 import java.util.Objects;
 import javafx.beans.property.BooleanProperty;

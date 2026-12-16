@@ -17,7 +17,6 @@
 package com.techsenger.patternfx.mvp;
 
 import com.techsenger.patternfx.core.ChildPort;
-import com.techsenger.patternfx.core.ComponentParams;
 
 /**
  *

@@ -16,9 +16,9 @@
 
 package com.techsenger.patternfx.demo.mvc;
 
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.demo.model.Person;
 import com.techsenger.patternfx.mvc.AbstractChildController;
+import com.techsenger.patternfx.mvc.ComponentParams;
 import java.util.List;
 
 /**

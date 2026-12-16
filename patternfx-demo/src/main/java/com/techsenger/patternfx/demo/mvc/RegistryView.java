@@ -17,10 +17,10 @@
 package com.techsenger.patternfx.demo.mvc;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.demo.Style;
 import com.techsenger.patternfx.demo.model.Person;
 import com.techsenger.patternfx.mvc.AbstractParentView;
+import com.techsenger.patternfx.mvc.ComponentParams;
 import java.util.List;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;

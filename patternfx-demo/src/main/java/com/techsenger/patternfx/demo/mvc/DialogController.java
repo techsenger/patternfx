@@ -17,10 +17,10 @@
 package com.techsenger.patternfx.demo.mvc;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.demo.model.Person;
 import com.techsenger.patternfx.demo.model.PersonValidator;
 import com.techsenger.patternfx.mvc.AbstractController;
+import com.techsenger.patternfx.mvc.ComponentParams;
 
 /**
  *

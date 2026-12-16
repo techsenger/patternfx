@@ -16,7 +16,6 @@
 
 package com.techsenger.patternfx.mvvm;
 
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.core.ComponentState;
 import com.techsenger.patternfx.core.DefaultComponentName;
 import com.techsenger.toolkit.fx.value.ObservableSource;
@@ -40,6 +39,7 @@ public abstract class AbstractViewModel implements ViewModel {
 
     public AbstractViewModel(ComponentParams params) {
         params.validate();
+        params.markValidated();
         this.params = params;
         this.descriptor = createDescriptor();
     }

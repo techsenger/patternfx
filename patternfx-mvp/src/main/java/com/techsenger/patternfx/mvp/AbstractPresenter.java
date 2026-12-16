@@ -16,7 +16,6 @@
 
 package com.techsenger.patternfx.mvp;
 
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.core.ComponentState;
 import com.techsenger.patternfx.core.DefaultComponentName;
 import org.slf4j.Logger;
@@ -38,6 +37,7 @@ public abstract class AbstractPresenter<V extends View> implements Presenter<V> 
 
     public AbstractPresenter(V view, ComponentParams params) {
         params.validate();
+        params.markValidated();
         this.view = view;
         this.params = params;
         this.descriptor = createDescriptor();

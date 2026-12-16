@@ -630,19 +630,39 @@ protected FooParams getParams() {
 }
 ```
 
+A value of `Params` that never changes is not copied into a field of the component either: the component reads it from
+`getParams()`, so there is no second copy of the same state. A field holds what changes after the creation, or what the
+component computes from the params.
+
 `Params` holds the initial values only, not the current state: once the component is created, its state lives in the
 component itself (for example, in the properties of a `ViewModel`), and a value taken from `Params` may be outdated.
 `Params` must not be modified after they are passed to the constructor — neither by the component nor by whoever
 created them — and a component never passes its `Params` on, not even to its children: each child gets its own
-`Params`. Before use, the params are validated via the overridable `validate()` method.
+`Params`. Before use, the params are validated via the overridable `validate()` method, after which the component marks
+them as validated. A `Params` class that has setters starts each of them with `checkNotValidated()`, so changing the
+params of an already constructed component throws `IllegalStateException`:
+
+```java
+public void setTitle(String title) {
+    checkNotValidated();
+    this.title = title;
+}
+```
+
+A `ViewModel` never gives anyone access to its `Params`, because it alone is the source of truth for the component.
+The `View`, the `Composer` and other components don't receive the `Params` object: they get a value, including one that
+came from `Params`, through the `ViewModel` itself (`viewModel.getFoo()`). `getParams()` is therefore `protected` and an
+override of it must not widen its visibility.
 
 Using a `Params` object ensures that all required parameters are explicitly defined before initialization, preventing
 missing values at runtime. Subclasses that introduce their own required fields should override `validate()` to validate
 them. Additionally, `Params` is a convenient data container for passing information to the `Composer` when creating
 components.
 
-`Params` is defined once, at the component layer shared by every template, and is used identically by `Controller`s
-in MVC, `Presenter`s in MVP and `ViewModel`s in MVVM — there is no template-specific variant of it.
+The contract of `Params` is defined once, by `AbstractComponentParams` at the component layer shared by every template.
+Each template has its own `ComponentParams` that extends it (in `patternfx.mvc`, `patternfx.mvp` and `patternfx.mvvm`),
+because only the component of that template may mark the params as validated. Params of a component extend the
+`ComponentParams` of its template.
 
 #### Component Port <a name="templates-component-port"></a>
 
@@ -658,7 +678,7 @@ This interface is introduced to achieve the following objectives:
 It is important to note that `Presenter`/`ViewModel` instances should never be shared directly between components.
 A `Port` is the only intended mechanism for inter-component communication.
 
-Like `Params`, `Port` is defined once, at the component layer shared by every template.
+`Port` is defined once, at the component layer shared by every template.
 
 #### Component Composer <a name="templates-component-composer"></a>
 
@@ -769,7 +789,7 @@ examples) — it can be a plain concrete inner class, since there is no boundary
 
 A component consists of the following classes: a `View`, a `Controller`. In addition to them, a component always has
 a `Descriptor` (which is provided by the framework and normally does not require custom implementation) and may
-include `Params`, `Composer`, and `Port` classes. `Params` and `Port` are not MVC-specific — see
+include `Params`, `Composer`, and `Port` classes. The roles of `Params` and `Port` are not MVC-specific — see
 [Component Params](#templates-component-params) and [Component Port](#templates-component-port) — the `Controller`
 is simply the class that, in this template, keeps its `Params` and implements a `Port`. Even
 though the `Controller` can reach the concrete `View` directly, `Port` is still the only type ever handed to another
@@ -922,7 +942,7 @@ them within a classic MVP template. The `View`, which should operate solely at t
 
 A component  consists of the following classes: a `View`, `FxView`, `Presenter`. In addition to them, a component
 always has a `Descriptor` (which is provided by the framework and normally does not require custom implementation)
-and may include `Params`, `Composer` and `Port` classes. `Params` and `Port` are not MVP-specific — see
+and may include `Params`, `Composer` and `Port` classes. The roles of `Params` and `Port` are not MVP-specific — see
 [Component Params](#templates-component-params) and [Component Port](#templates-component-port) — the `Presenter` is
 simply the class that, in this template, keeps its `Params` and implements a `Port`.
 
@@ -1092,7 +1112,7 @@ in its structure. As for the `ViewModel`, it gains a descriptor and handles comp
 
 A component  consists of the following classes: a `View` and a `ViewModel`. In addition to them, a component
 always has a `Descriptor` (which is provided by the framework and normally does not require custom implementation)
-and may include `Params`, `Composer`, and `Port` classes. `Params` and `Port` are not MVVM-specific
+and may include `Params`, `Composer`, and `Port` classes. The roles of `Params` and `Port` are not MVVM-specific
 — see [Component Params](#templates-component-params) and [Component Port](#templates-component-port) — the
 `ViewModel` is simply the class that, in this template, keeps its `Params` and implements a
 `Port`.

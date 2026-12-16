@@ -17,10 +17,11 @@
 package com.techsenger.patternfx.core;
 
 /**
+ * The base of the params of a component. Every template has its own {@code ComponentParams} that extends it.
  *
  * @author Pavel Castornii
  */
-public class ComponentParams {
+public abstract class AbstractComponentParams {
 
     /**
      * Validates the params. Called before the params are used to construct a component. Subclasses adding their
@@ -31,4 +32,11 @@ public class ComponentParams {
      * results in undefined behavior.
      */
     public void validate() { }
+
+    /**
+     * Guards a setter: subclasses call it before changing a value.
+     *
+     * @throws IllegalStateException if a component has already been constructed from these params.
+     */
+    protected abstract void checkNotValidated();
 }

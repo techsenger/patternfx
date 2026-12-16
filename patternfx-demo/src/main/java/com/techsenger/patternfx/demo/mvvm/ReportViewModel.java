@@ -16,10 +16,10 @@
 
 package com.techsenger.patternfx.demo.mvvm;
 
-import com.techsenger.patternfx.core.ComponentParams;
 import com.techsenger.patternfx.demo.model.Person;
 import com.techsenger.patternfx.mvvm.AbstractChildViewModel;
 import com.techsenger.patternfx.mvvm.ChildComposer;
+import com.techsenger.patternfx.mvvm.ComponentParams;
 import java.util.List;
 import javafx.beans.property.ReadOnlyDoubleProperty;
 import javafx.beans.property.ReadOnlyDoubleWrapper;

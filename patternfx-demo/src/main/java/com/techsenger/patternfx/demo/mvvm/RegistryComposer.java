@@ -17,7 +17,7 @@
 package com.techsenger.patternfx.demo.mvvm;
 
 import com.techsenger.annotations.Nullable;
-import com.techsenger.patternfx.core.ComponentParams;
+import com.techsenger.patternfx.mvvm.ComponentParams;
 import com.techsenger.patternfx.mvvm.Composer;
 
 /**
